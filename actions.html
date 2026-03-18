@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="C-TRACK Actions - Export and report center">
+  <title>C-TRACK | Actions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="income">
+  <main class="app actions-page">
+    <section class="app-shell">
+      <header class="header card">
+        <div class="header-row">
+          <div>
+            <h1>C-TRACK</h1>
+            <p class="tagline">Reports & Actions</p>
+          </div>
+          <a class="ghost-link" href="index.html" aria-label="Go back to tracker">Tracker</a>
+        </div>
+      </header>
+
+      <section class="export-card card" aria-label="Export controls">
+        <h2>Export Center</h2>
+        <p class="export-copy">Create a premium PDF report with the same calm C-TRACK look.</p>
+
+        <div class="control-grid">
+          <div class="control-field">
+            <label for="reportTypeSelect">Transaction Type</label>
+            <select id="reportTypeSelect" name="reportType">
+              <option value="all">All</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+
+          <div class="control-field">
+            <label for="reportRangeSelect">Time Range</label>
+            <select id="reportRangeSelect" name="reportRange">
+              <option value="all-time">All Time</option>
+              <option value="current-month">Current Month</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="action-btns">
+          <button id="exportPdfBtn" type="button" class="submit-btn">Export PDF Report</button>
+          <button id="exportJsonBtn" type="button" class="secondary-btn">Backup as JSON</button>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Report summary">
+        <article class="stat-card card income">
+          <p class="label">Total Income</p>
+          <p id="reportIncomeValue" class="stat-value">₹0</p>
+        </article>
+        <article class="stat-card card expense">
+          <p class="label">Total Expense</p>
+          <p id="reportExpenseValue" class="stat-value">₹0</p>
+        </article>
+      </section>
+
+      <section class="balance-card card" aria-live="polite">
+        <p class="label">Report Balance</p>
+        <p id="reportBalanceValue" class="balance-value neutral">₹0</p>
+      </section>
+
+      <section class="transactions card">
+        <div class="transactions-head">
+          <h2>Report Preview</h2>
+          <span id="previewCount" class="count-pill">0</span>
+        </div>
+        <p id="previewEmpty" class="empty-state">No data for this filter.</p>
+        <ul id="previewList" class="transaction-list" aria-live="polite"></ul>
+      </section>
+    </section>
+  </main>
+
+  <div id="toastRoot" class="toast-root" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="actions.js"></script>
+</body>
+</html>

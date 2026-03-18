@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="C-TRACK - Simple and easy income and expense tracker">
+  <title>C-TRACK | Simple Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="income">
+  <main class="app simple-app">
+    <section class="app-shell">
+      <header class="header card">
+        <h1>C-TRACK</h1>
+        <p class="tagline">Simple daily money tracking</p>
+      </header>
+
+      <section class="balance-card card" aria-live="polite">
+        <p class="label">Current Balance</p>
+        <p id="balanceValue" class="balance-value neutral">₹0</p>
+      </section>
+
+      <section class="stats-grid" aria-label="Financial summary">
+        <article class="stat-card card income">
+          <p class="label">Income</p>
+          <p id="incomeValue" class="stat-value">₹0</p>
+        </article>
+        <article class="stat-card card expense">
+          <p class="label">Expense</p>
+          <p id="expenseValue" class="stat-value">₹0</p>
+        </article>
+      </section>
+
+      <section class="mode-card card" aria-label="Choose transaction type">
+        <p class="label">Choose Type</p>
+        <div class="mode-switch" role="tablist" aria-label="Transaction mode switch">
+          <button id="incomeModeBtn" class="mode-btn active" type="button" role="tab" aria-selected="true" data-mode="income">Income Area</button>
+          <button id="expenseModeBtn" class="mode-btn" type="button" role="tab" aria-selected="false" data-mode="expense">Expense Area</button>
+        </div>
+      </section>
+
+      <section class="transactions card" aria-label="Recent transactions">
+        <div class="transactions-head">
+          <h2>Recent Entries</h2>
+          <span id="transactionCount" class="count-pill">0</span>
+        </div>
+        <p id="emptyState" class="empty-state">No entries yet. Add amount and note below.</p>
+        <ul id="transactionList" class="transaction-list" aria-live="polite"></ul>
+      </section>
+    </section>
+
+    <section class="input-dock" aria-label="Add transaction section">
+      <form id="transactionForm" class="form card" novalidate>
+        <label for="amountInput">Amount (₹)</label>
+        <input
+          id="amountInput"
+          name="amount"
+          type="number"
+          inputmode="decimal"
+          min="1"
+          step="0.01"
+          placeholder="Enter amount"
+          required
+        >
+
+        <label for="noteInput">Note (optional)</label>
+        <input
+          id="noteInput"
+          name="note"
+          type="text"
+          placeholder="Ex: Groceries, Salary"
+          maxlength="70"
+        >
+
+        <button id="submitBtn" type="submit" class="submit-btn">Add Income</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="toastRoot" class="toast-root" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
